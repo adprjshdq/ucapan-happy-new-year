@@ -1,0 +1,383 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+body {
+    background: #0b1024;
+    color: #f4f1ea;
+    font-family: Quicksand, sans-serif;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background .6s
+}
+
+body.sky {
+    background: #02030a
+}
+
+#fx {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0
+}
+
+.screen {
+    display: none;
+    position: relative;
+    z-index: 1;
+    max-width: 430px;
+    margin: auto;
+    padding: 28px 18px;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    animation: in .8s
+}
+
+.screen.on {
+    display: flex
+}
+
+#s1,
+#s2 {
+    justify-content: center
+}
+
+#s1::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid #f5c54233;
+    border-radius: 24px;
+    pointer-events: none
+}
+
+@keyframes in {
+    from {
+        opacity: 0;
+        transform: translateY(20px)
+    }
+}
+
+h1,
+h3,
+em,
+.sign {
+    font-family: 'Dancing Script', cursive
+}
+
+h1 {
+    font-size: 2.3rem;
+    line-height: 1.1;
+    text-shadow: 0 0 18px #fff6
+}
+
+h1.big {
+    font-size: 3rem
+}
+
+em {
+    font-style: normal;
+    color: #ffc928;
+    text-shadow: 0 0 20px #ffb80088
+}
+
+.title {
+    font: 700 2rem/1.3 'Playfair Display', serif
+}
+
+.title em {
+    font-size: 2.2rem
+}
+
+.badge,
+.pill {
+    border: 1px solid #f5c54255;
+    border-radius: 99px;
+    padding: 7px 16px;
+    font-size: .72rem
+}
+
+.badge {
+    letter-spacing: .2em;
+    font-weight: 700;
+    color: #ffe29a;
+    background: #f5c54218
+}
+
+.caps {
+    text-transform: uppercase;
+    letter-spacing: .22em;
+    font-size: .72rem;
+    line-height: 1.8;
+    font-weight: 600
+}
+
+.dim {
+    opacity: .6;
+    font-size: .75rem
+}
+
+.gold-t {
+    color: #ffe29a
+}
+
+button {
+    font: 700 .85rem Quicksand, sans-serif;
+    border-radius: 99px;
+    padding: 15px 30px;
+    cursor: pointer;
+    border: 0;
+    letter-spacing: .05em
+}
+
+.gold {
+    background: linear-gradient(90deg, #ffd23f, #f59e0b, #ffd23f);
+    color: #1a1300;
+    box-shadow: 0 0 28px #f5b30088;
+    animation: pulse 1.8s infinite
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.05)
+    }
+}
+
+.ghostbtn {
+    background: #f5c54222;
+    color: #fff3cf;
+    border: 1px solid #f5c54288;
+    box-shadow: 0 0 18px #f5c54233
+}
+
+#open {
+    visibility: hidden
+}
+
+#open.show {
+    visibility: visible;
+    animation: in .8s
+}
+
+.giftwrap {
+    position: relative;
+    width: 100%;
+    height: 120px;
+    display: grid;
+    place-items: center
+}
+
+.ghost {
+    position: absolute;
+    font: 700 6rem 'Playfair Display', serif;
+    color: #f5c54214
+}
+
+.gift {
+    position: relative;
+    width: 82px;
+    animation: float 2.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px #f5c54288)
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-10px) rotate(3deg)
+    }
+}
+
+.lid,
+.box {
+    margin: auto;
+    background: linear-gradient(#ffd23f, #ffd23f) center/14px 100% no-repeat, repeating-linear-gradient(#1d2f7a 0 12px, #14205a 12px 24px)
+}
+
+.lid {
+    width: 82px;
+    height: 18px;
+    border-radius: 5px;
+    border-bottom: 3px solid #e6a800
+}
+
+.box {
+    width: 70px;
+    height: 54px;
+    border-radius: 0 0 8px 8px;
+    display: grid;
+    place-items: center
+}
+
+.box b {
+    font-size: .6rem;
+    background: #14205a;
+    border: 2px solid #ffd23f;
+    border-radius: 50%;
+    padding: 6px 3px
+}
+
+.bow {
+    width: 48px;
+    height: 20px;
+    margin: auto;
+    background: radial-gradient(ellipse at 25% 60%, transparent 3px, #ffd23f 4px 11px, transparent 12px), radial-gradient(ellipse at 75% 60%, transparent 3px, #ffd23f 4px 11px, transparent 12px)
+}
+
+.gift.open .lid,
+.gift.open .bow {
+    transform: translateY(-45px) rotate(-18deg);
+    opacity: 0;
+    transition: .6s
+}
+
+.count {
+    display: flex;
+    gap: 22px;
+    border: 1px solid #f5c54255;
+    border-radius: 16px;
+    padding: 10px 22px;
+    background: #ffffff08
+}
+
+.count b {
+    display: block;
+    font: 700 1.2rem 'Playfair Display', serif;
+    color: #ffe29a
+}
+
+.count small {
+    font-size: .55rem;
+    opacity: .6;
+    letter-spacing: .15em
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    width: 100%
+}
+
+figure {
+    background: #151b36;
+    border: 1px solid #ffffff18;
+    border-radius: 14px;
+    padding: 7px 7px 10px;
+    cursor: pointer
+}
+
+figure img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 9px;
+    display: block
+}
+
+figcaption {
+    font: 700 .95rem 'Dancing Script', cursive;
+    margin-top: 8px
+}
+
+.letter {
+    position: relative;
+    width: 100%;
+    background: #121832ee;
+    border: 1px solid #f5c54244;
+    border-radius: 20px;
+    padding: 30px 22px;
+    text-align: left
+}
+
+.letter>div:first-child {
+    text-align: center
+}
+
+.letter::before,
+.letter::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f5c542
+}
+
+.letter::before {
+    top: 10px;
+    left: 10px;
+    border-width: 2px 0 0 2px
+}
+
+.letter::after {
+    bottom: 10px;
+    right: 10px;
+    border-width: 0 2px 2px 0
+}
+
+h3 {
+    color: #ffc928;
+    font-size: 1.6rem;
+    text-align: center;
+    margin: 10px 0 18px
+}
+
+#isi p {
+    font-size: .86rem;
+    line-height: 1.9;
+    margin-bottom: 16px
+}
+
+hr {
+    border: 0;
+    border-top: 1px dashed #ffffff33;
+    margin: 8px 0 14px
+}
+
+small {
+    letter-spacing: .12em;
+    opacity: .7;
+    font-size: .65rem
+}
+
+.sign {
+    font-size: 1.4rem;
+    padding-right: 45px
+}
+
+.seal {
+    position: absolute;
+    right: 22px;
+    bottom: 30px;
+    border: 1px solid #f5c542;
+    border-radius: 50%;
+    padding: 8px
+}
+
+footer {
+    font-size: .65rem;
+    opacity: .45;
+    padding: 10px 0
+}
+
+#zoom {
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    background: #000d;
+    display: grid;
+    place-items: center;
+    padding: 20px
+}
+
+#zoom img {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 12px
+}
